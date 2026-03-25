@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-dark-900 text-white font-body;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+           bg-brand-600 hover:bg-brand-500 text-white font-body font-medium
+           transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+           bg-dark-600 hover:bg-dark-500 text-white font-body font-medium
+           border border-dark-400 transition-all duration-200
+           hover:border-dark-400 active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+           bg-transparent border border-brand-600 text-brand-500 font-body font-medium
+           hover:bg-brand-600 hover:text-white transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-dark-800 border border-dark-600 rounded-2xl p-6;
+  }
+
+  .input {
+    @apply w-full px-4 py-3 rounded-xl bg-dark-700 border border-dark-500
+           text-white placeholder-gray-500 font-body
+           focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500
+           transition-colors duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-gray-300 mb-1.5;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-active { @apply badge bg-brand-900 text-brand-100 border border-brand-700; }
+  .badge-inactive { @apply badge bg-dark-600 text-gray-400 border border-dark-500; }
+  .badge-pending { @apply badge bg-yellow-900/50 text-yellow-300 border border-yellow-700/50; }
+  .badge-paid { @apply badge bg-brand-900 text-brand-100 border border-brand-700; }
+  .badge-rejected { @apply badge bg-red-900/50 text-red-300 border border-red-700/50; }
+
+  .section-heading {
+    @apply text-3xl md:text-4xl font-display font-bold text-white;
+  }
+
+  .section-sub {
+    @apply text-gray-400 text-lg mt-3 max-w-2xl;
+  }
+
+  .nav-link {
+    @apply text-gray-400 hover:text-white text-sm font-medium transition-colors duration-150;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-xl text-gray-400
+           hover:bg-dark-700 hover:text-white transition-all duration-150 text-sm font-medium;
+  }
+
+  .sidebar-link.active {
+    @apply bg-dark-700 text-white border-l-2 border-brand-500;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: #2e2e2e; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3d3d3d; }
+
+/* Stagger animations */
+.stagger-1 { animation-delay: 0.1s; opacity: 0; }
+.stagger-2 { animation-delay: 0.2s; opacity: 0; }
+.stagger-3 { animation-delay: 0.3s; opacity: 0; }
+.stagger-4 { animation-delay: 0.4s; opacity: 0; }
